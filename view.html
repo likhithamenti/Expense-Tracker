@@ -1,0 +1,29 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>View expenses</title>
+    </head>
+    <body>
+        <h2>ALL EXPENSES</h2>
+        <table border="1">
+            <tr>
+                <th>AMOUNT</th>
+                <th>Category</th>
+            </tr>
+            {% for e in expenses%}
+            <tr>
+                <td>{{e.amount}}</td>
+                <td>{{e.category}}</td>
+                <td>
+                    <a href="/edit/{{e.id}}">Edit</a>
+                </td>
+                <td>
+                    <a href="/delete/{{e.id}}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <h3>Total:{{total}}</h3>
+        <button onclick="window.location.href='/logout'">Logout</button>
+    </body>
+</html>
